@@ -1,6 +1,6 @@
 # Face Crop Studio Web (Leptos)
 
-This project recreates the `index.html` landing page using the `leptos` Rust crate (CSR mode).
+Landing page for [Face Crop Studio](https://github.com/gregorycarnegie/face-crop-studio), built with the `leptos` Rust crate (CSR mode) and served by Trunk.
 
 ## Project Layout
 
@@ -43,7 +43,7 @@ Install the locked tooling dependencies with `bun install --frozen-lockfile`. Af
 3. Confirm the page loads and test:
    - navbar anchor links (`Features`, `Download`, `Donate`)
    - reveal animations while scrolling
-   - preset pill active-state toggling in the architecture section
+   - crate pills in the architecture section (they should not keep an active state when clicked)
 
 ## Build Checks
 

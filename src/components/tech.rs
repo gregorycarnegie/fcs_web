@@ -1,13 +1,13 @@
 use leptos::prelude::*;
 
 const PRESETS: [&str; 7] = [
-    "yunet-core",
-    "yunet-utils",
-    "yunet-gui",
-    "yunet-cli",
-    "tract-onnx",
+    "fcs-core",
+    "fcs-utils",
+    "fcs-mapping",
+    "fcs-cli",
+    "fcs-qt",
     "wgpu/WGSL",
-    "eframe/egui",
+    "Qt Quick",
 ];
 
 const FALLBACK_PRESET: &str = "default-preset";
@@ -31,8 +31,8 @@ pub fn TechSection() -> impl IntoView {
                 <div>
                     <div class="section-label">"// architecture"</div>
                     <h2>"Built for "<span>"performance"</span></h2>
-                    <p style="color: var(--muted); margin-top: 1.5rem; line-height: 1.75; font-size: 0.95rem;">"Face Crop Studio is a Rust workspace with a clean crate separation: "<strong style="color: var(--text);">"yunet-core"</strong>" handles detection and crop maths, "<strong style="color: var(--text);">"yunet-utils"</strong>" provides shared helpers, and "<strong style="color: var(--text);">"yunet-gui"</strong>" / "<strong style="color: var(--text);">"yunet-cli"</strong>" are the surfaces."</p>
-                    <p style="color: var(--muted); margin-top: 1rem; line-height: 1.75; font-size: 0.95rem;">"GPU context pooling means the CLI handles batch jobs efficiently, and the GUI shares the wgpu context with eframe's renderer for zero-overhead compute."</p>
+                    <p style="color: var(--muted); margin-top: 1.5rem; line-height: 1.75; font-size: 0.95rem;">"Face Crop Studio is a Rust workspace with a clean crate separation: "<strong style="color: var(--text);">"fcs-core"</strong>" handles detection and crop maths, "<strong style="color: var(--text);">"fcs-utils"</strong>" provides enhancement and export, "<strong style="color: var(--text);">"fcs-mapping"</strong>" reads spreadsheets, and "<strong style="color: var(--text);">"fcs-qt"</strong>" / "<strong style="color: var(--text);">"fcs-cli"</strong>" are the surfaces."</p>
+                    <p style="color: var(--muted); margin-top: 1rem; line-height: 1.75; font-size: 0.95rem;">"The detector runs on its own WGSL compute shaders or a built-in Rust CPU graph, with no ONNX Runtime needed. A batch shares one GPU context across enhancement and shape masking."</p>
                     <div class="presets-scroll" style="margin-top: 2rem;">
                         <For
                             each=move || presets.clone().into_iter()
@@ -49,28 +49,30 @@ pub fn TechSection() -> impl IntoView {
                 </div>
                 <div>
                     <div class="code-block">
-                        <div class="code-header">"yunet-cli — batch example"</div>
+                        <div class="code-header">"fcs-cli — batch example"</div>
                         <pre style="white-space: pre-wrap; margin: 0;">
 "# Batch crop to LinkedIn preset with GPU
-yunet-cli \
-    --input ./photos/ \
-    --preset LinkedIn \
-    --face-height 60 \
-    --gpu \
-    --enhance \
-    --quality-threshold Medium \
-  --output ./crops/
+fcs-cli \\
+    --input ./photos/ \\
+    --crop \\
+    --preset linkedin \\
+    --face-height-pct 60 \\
+    --gpu \\
+    --enhance true \\
+    --min-quality medium \\
+    --output-dir ./crops/
 
 # Mapping-driven batch from Excel
-yunet-cli \
-    --mapping-file roster.xlsx \
-    --mapping-source photo_path \
-    --mapping-output employee_id \
-    --preset IDCard \
-  --output ./id_crops/
+fcs-cli \\
+    --mapping-file roster.xlsx \\
+    --mapping-source-col photo_path \\
+    --mapping-output-col employee_id \\
+    --crop \\
+    --preset id-card \\
+    --output-dir ./id_crops/
 
-# Benchmark GPU vs CPU preprocessing
-yunet-cli --benchmark-preprocess"
+# Level the eyes in every crop
+fcs-cli --input ./photos/ --crop --eye-line-align --output-dir ./crops/"
                         </pre>
                     </div>
                 </div>

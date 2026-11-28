@@ -11,7 +11,7 @@ pub fn FooterSection() -> impl IntoView {
                 <li><a href="https://github.com/gregorycarnegie/face-crop-studio/issues" target="_blank" rel="noopener noreferrer">"Issues"</a></li>
                 <li><a href="https://github.com/gregorycarnegie/face-crop-studio/blob/master/README.md" target="_blank" rel="noopener noreferrer">"Docs"</a></li>
             </ul>
-            <span class="footer-copy">"MIT License · Built with 🦀 Rust"</span>
+            <span class="footer-copy">"MIT or Apache-2.0 · Built with 🦀 Rust"</span>
         </footer>
     }
 }

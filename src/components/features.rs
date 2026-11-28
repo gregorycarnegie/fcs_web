@@ -22,7 +22,7 @@ const FEATURE_ITEMS: [FeatureItem; 9] = [
     FeatureItem {
         icon: "⚡",
         title: "GPU Acceleration",
-        description: "Full wgpu/WGSL pipeline with custom compute shaders for preprocessing, enhancement, and even YuNet inference. Automatic CPU fallback when needed.",
+        description: "Full wgpu/WGSL pipeline: compute shaders run the face detector and every enhancement. Automatic fallback to an identical pure-Rust CPU path, plus an experimental CUDA backend for NVIDIA GPUs.",
     },
     FeatureItem {
         icon: "📊",
@@ -42,17 +42,17 @@ const FEATURE_ITEMS: [FeatureItem; 9] = [
     FeatureItem {
         icon: "🖥️",
         title: "GUI + CLI",
-        description: "Native egui desktop app with live preview, undo/redo, and history. Plus a full-featured CLI for scripting and automation workflows.",
+        description: "Qt Quick desktop app with live preview, draggable face boxes, and undo/redo. Plus a full-featured CLI for scripting and automation workflows.",
     },
     FeatureItem {
         icon: "📐",
         title: "Positioning Modes",
-        description: "Centre, Rule of Thirds, or fully custom offsets with pixel-precise keyboard nudges and comprehensive undo/redo support.",
+        description: "Centre, Rule of Thirds, or fully custom offsets, with optional eye-line alignment that rotates each crop so the eyes sit level.",
     },
     FeatureItem {
         icon: "🏷️",
         title: "Metadata Control",
-        description: "Preserve, strip, or customise image metadata. Export to PNG, JPEG with quality controls, or WebP — all with accurate metadata handling.",
+        description: "Preserve, strip, or customise image metadata. Export to PNG, JPEG with quality controls, WebP, or AVIF — all with accurate metadata handling.",
     },
     FeatureItem {
         icon: "🔋",

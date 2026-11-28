@@ -13,13 +13,13 @@ fn sections_have_stable_ids() {
 #[test]
 fn tech_section_keeps_all_preset_pills() {
     let expected_presets = [
-        "yunet-core",
-        "yunet-utils",
-        "yunet-gui",
-        "yunet-cli",
-        "tract-onnx",
+        "fcs-core",
+        "fcs-utils",
+        "fcs-mapping",
+        "fcs-cli",
+        "fcs-qt",
         "wgpu/WGSL",
-        "eframe/egui",
+        "Qt Quick",
     ];
 
     for preset in expected_presets {
